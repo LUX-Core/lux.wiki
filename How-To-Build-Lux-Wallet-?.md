@@ -60,7 +60,7 @@ The next three steps are an example of how to acquire the source in an appropria
 
     cd /usr/src
 
-    sudo git clone https://github.com/216k155/lux.git
+    sudo git clone https://github.com/LUX-Core/lux
 
     sudo chmod -R a+rw lux
     
@@ -76,7 +76,7 @@ Once the source code is ready the build steps are below.
 
     ./autogen.sh 
      
-    ./configure --prefix=/ --disable-tests
+    ./configure --prefix=/
 
     make HOST=x86_64-w64-mingw32 -j4
 -----------------------------------------------------------
