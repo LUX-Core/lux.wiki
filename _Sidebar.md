@@ -7,8 +7,8 @@ About the Luxcore Organization, The Team, Vision and Products
 
 Everything you want to know about the core product- Lux coin, the underlying algorithm, blockchain specifics, roadmap, whitepaper and downloads.
 
-- [Lux Coin](https://github.com/LUX-Core/lux/wiki/What-is-Lux%3F)
-- [Lux Coin Whitepaper](https://github.com/LUX-Core/lux/wiki/Lux---Whitepaper)
+- [Lux Coin](https://github.com/LUX-Core/lux/wiki)
+- [Lux Coin Whitepaper](https://github.com/LUX-Core/lux/wiki/Technical-Detail-&-Whitepaper)
 - [Lux Coin Roadmap](https://luxcore.io/roadmap)
 - [Lux Algorithm - PHI2](#)
 - [Lux PoW](#)
