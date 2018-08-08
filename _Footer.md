@@ -1,0 +1,1 @@
+_(c) LUX-Core Team - 2018_
