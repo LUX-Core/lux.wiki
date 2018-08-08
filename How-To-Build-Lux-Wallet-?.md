@@ -106,7 +106,7 @@ NOTE: Building with Qt4 is still supported, however, could result in a broken UI
 
 1. Clone the Lux source code and cd into `Lux`
 
-        git clone --recursive https://github.com/216k155/lux.git
+        git clone --recursive https://github.com/LUX-Core/lux
         cd Lux
 
 2.  Build Luxcore:
