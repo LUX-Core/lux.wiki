@@ -1,4 +1,4 @@
-Features
+LUX Features
 =============
 
 * Luxgate - Parallel masternode / masternode
