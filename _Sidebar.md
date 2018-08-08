@@ -1,5 +1,5 @@
 ## Luxcore Wiki
-- [Luxcore](https://github.com/LUX-Core/lux/wiki/)
+- [Luxcore team](https://luxcore.io/team)
 
 About the Luxcore Organization, The Team, Vision and Products
 
