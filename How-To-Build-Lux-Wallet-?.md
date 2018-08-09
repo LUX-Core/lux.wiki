@@ -1,28 +1,16 @@
 ### Common host-platform-triplets for cross compilation are:
 
++Linux x64: x86_64-linux-gnu
+
 +Win32: i686-w64-mingw32
 
 +Win64: x86_64-w64-mingw32
 
 +MacOSX: x86_64-apple-darwin11
 
-+Linux32: arm-linux-gnueabihf
++Linux arm 32: arm-linux-gnueabihf
 
-+Linux64: aarch64-linux-gnu
-
-### To build for arch/OS:
- 
-   cd depends
-
-   make HOST=aarch64-linux-gnu
-
-   cd ..
-
-   ./autogen.sh
-
-   ./configure --disable-test
-
-   make HOST=aarch64-linux-gnu -j4
++Linux arch 64: aarch64-linux-gnu
 
 ------------------------------------
 
@@ -54,32 +42,44 @@ Ubuntu Xenial 16.04 and Windows Subsystem for Linux
     
 Once the tool chain is installed the build steps are common:
 
-### Note that for WSL the Lux Core source path MUST be somewhere in the default mount file system, for example /usr/src/lux, AND not under /mnt/d/. If this is not the case the dependency autoconf scripts will fail. This means you cannot use a directory that located directly on the host Windows file system to perform the build.
+### Note that for WSL the Lux Core source path MUST be somewhere in the default mount file system, for example /usr/local/src/lux, AND not under /mnt/d/. If this is not the case the dependency autoconf scripts will fail. This means you cannot use a directory that located directly on the host Windows file system to perform the build.
 
 The next three steps are an example of how to acquire the source in an appropriate way.
 
-    cd /usr/src
+    cd /usr/local/src
 
-    sudo git clone https://github.com/LUX-Core/lux
+    git clone https://github.com/LUX-Core/lux
 
-    sudo chmod -R a+rw lux
-    
-Once the source code is ready the build steps are below.
+    cd lux/depends 
 
-    PATH=$(echo "$PATH" | sed -e 's/:\/mnt.*//g') 
+    ./build-win.sh
 
-    cd depends
-
-    make HOST=x86_64-w64-mingw32
-
-    cd ..
-
-    ./autogen.sh 
-     
-    ./configure --prefix=/
-
-    make HOST=x86_64-w64-mingw32 -j4
 -----------------------------------------------------------
+
+### To build on fedora 26 & 27:
+
+    dnf install make gcc-c++ libtool libdb4-devel libdb4-cxx-devel openssl-devel cryptopp-devel libcurl-devel miniupnpc-devel libevent-devel
+    # boost: may be prefered to use a local version 1.65 to avoid frequent updates
+    dnf install boost-devel
+
+    # qt stuff (optional)
+    #dnf install qt5-qttools-devel qrencode-devel cppzmq-devel czmq-devel protobuf-devel
+
+    ./autogen.sh
+    ./configure CXXFLAGS="-march=core2" --disable-bench --with-gui=no --disable-zmq --disable-asm
+
+### To build for arch64:
+ 
+   cd depends
+
+   make HOST=aarch64-linux-gnu
+
+   cd ..
+
+   ./autogen.sh
+   ./configure
+
+   make HOST=aarch64-linux-gnu -j4
 
 ### Build on OSX
 
