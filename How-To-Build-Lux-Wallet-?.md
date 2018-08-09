@@ -70,16 +70,16 @@ The next three steps are an example of how to acquire the source in an appropria
 
 ### To build for arch64:
  
-   cd depends
+    cd depends
 
-   make HOST=aarch64-linux-gnu
+    make HOST=aarch64-linux-gnu
 
-   cd ..
+    cd ..
 
-   ./autogen.sh
-   ./configure
+    ./autogen.sh
+    ./configure
 
-   make HOST=aarch64-linux-gnu -j4
+    make HOST=aarch64-linux-gnu -j4
 
 ### Build on OSX
 
@@ -90,7 +90,7 @@ The built-in one is located in `/Applications/Utilities/Terminal.app`.
 
 Install the OS X command line tools:
 
-     `xcode-select --install`
+    `xcode-select --install`
 
 When the popup appears, click `Install`.
 
@@ -106,8 +106,8 @@ NOTE: Building with Qt4 is still supported, however, could result in a broken UI
 
 1. Clone the Lux source code and cd into `Lux`
 
-        git clone --recursive https://github.com/LUX-Core/lux
-        cd Lux
+    git clone --recursive https://github.com/LUX-Core/lux
+    cd Lux
 
 2.  Build Luxcore:
 
@@ -115,13 +115,13 @@ NOTE: Building with Qt4 is still supported, however, could result in a broken UI
 
     You can disable the GUI build by passing `--without-gui` to configure.
 
-        ./autogen.sh
-        ./configure
-        make
+    ./autogen.sh
+    ./configure
+    make
 
 3.  It is recommended to build and run the unit tests:
 
-        make check
+    make check
 
 ### Run
 
