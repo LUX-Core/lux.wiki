@@ -104,10 +104,10 @@ NOTE: Building with Qt4 is still supported, however, could result in a broken UI
 
 #### Build Lux Core
 
-1. Clone the Lux source code and cd into `Lux`
+1. Clone the Lux source code and cd into `lux` folder
 
-    git clone --recursive https://github.com/LUX-Core/lux
-    cd Lux
+        git clone https://github.com/LUX-Core/lux
+        cd lux
 
 2.  Build Luxcore:
 
@@ -115,13 +115,13 @@ NOTE: Building with Qt4 is still supported, however, could result in a broken UI
 
     You can disable the GUI build by passing `--without-gui` to configure.
 
-    ./autogen.sh
-    ./configure
-    make
+        ./autogen.sh
+        ./configure
+        make
 
 3.  It is recommended to build and run the unit tests:
 
-    make check
+        make check
 
 ### Run
 
