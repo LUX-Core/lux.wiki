@@ -1,25 +1,48 @@
-### Common host-platform-triplets for cross compilation are:
 
-+Linux x64: x86_64-linux-gnu
+### Build Lux for linux on linux
 
-+Win32: i686-w64-mingw32
+1. Clone the Lux source code and cd into `lux` folder
 
-+Win64: x86_64-w64-mingw32
+        git clone https://github.com/LUX-Core/lux
+        cd lux
 
-+MacOSX: x86_64-apple-darwin11
+2.  Build Luxcore:
 
-+Linux arm 32: arm-linux-gnueabihf
+    Configure and build the headless Lux binaries as well as the GUI (if Qt is found).
 
-+Linux arch 64: aarch64-linux-gnu
+    You can disable the GUI build by passing `--without-gui` to configure.
 
-------------------------------------
+        ./autogen.sh
+        ./configure
+        make
 
-### A prefix will be generated that's suitable for plugging into Bitcoin's configure. In the above example, a dir named x86_64-w64-mingw32 will be created. To use it for Lux:
+3.  It is recommended to build and run the unit tests:
 
-    ./configure --prefix=`pwd`/depends/x86_64-w64-mingw32
+        make check
 
 ### Building for Windows on linux
 -----------------------------------------
+
+    cd /usr/local/src
+
+    git clone https://github.com/LUX-Core/lux
+
+    cd lux/depends 
+
+    ./build-win.sh
+
+Note: Common host-platform-triplets for cross compilation are:
+
+- Linux x64: x86_64-linux-gnu
+- Win32: i686-w64-mingw32
+- Win64: x86_64-w64-mingw32
+- MacOSX: x86_64-apple-darwin11
+- Linux arm 32: arm-linux-gnueabihf
+- Linux arch 64: aarch64-linux-gnu
+
+A prefix will be generated that's suitable for plugging into Bitcoin's configure. In the above example, a dir named x86_64-w64-mingw32 will be created. To use it for Lux:
+
+    ./configure --prefix=`pwd`/depends/x86_64-w64-mingw32
 
 The first step is to install the mingw-w64 cross-compilation tool chain. Due to different Ubuntu packages for each distribution and problems with the Xenial packages the steps for each are different.
 
@@ -40,19 +63,7 @@ Ubuntu Xenial 16.04 and Windows Subsystem for Linux
 
     sudo update-alternatives --config x86_64-w64-mingw32-g++ # Set the default mingw32 g++ compiler option to posix.
     
-Once the tool chain is installed the build steps are common:
-
 ### Note that for WSL the Lux Core source path MUST be somewhere in the default mount file system, for example /usr/local/src/lux, AND not under /mnt/d/. If this is not the case the dependency autoconf scripts will fail. This means you cannot use a directory that located directly on the host Windows file system to perform the build.
-
-The next three steps are an example of how to acquire the source in an appropriate way.
-
-    cd /usr/local/src
-
-    git clone https://github.com/LUX-Core/lux
-
-    cd lux/depends 
-
-    ./build-win.sh
 
 -----------------------------------------------------------
 
@@ -102,29 +113,8 @@ Then install [Homebrew](https://brew.sh).
 
 NOTE: Building with Qt4 is still supported, however, could result in a broken UI. Building with Qt5 is recommended.
 
-#### Build Lux Core
-
-1. Clone the Lux source code and cd into `lux` folder
-
-        git clone https://github.com/LUX-Core/lux
-        cd lux
-
-2.  Build Luxcore:
-
-    Configure and build the headless Lux binaries as well as the GUI (if Qt is found).
-
-    You can disable the GUI build by passing `--without-gui` to configure.
-
-        ./autogen.sh
-        ./configure
-        make
-
-3.  It is recommended to build and run the unit tests:
-
-        make check
-
 ### Run
 
-Then you can either run the command-line daemon using `src/Luxd` and `src/Lux-cli`, or you can run the Qt GUI using `src/qt/Lux-qt`
+Then you can either run the command-line daemon using `src/luxd` and `src/lux-cli`, or you can run the Qt GUI using `src/qt/lux-qt`
 
 For in-depth description of Sparknet and how to use Lux for interacting with contracts, please see [sparknet-guide](doc/sparknet-guide.md).
