@@ -31,6 +31,8 @@
 
     ./build-win.sh
 
+Output windows binaries will be placed in `depends/Release` folder
+
 Note: Common host-platform-triplets for cross compilation are:
 
 - Linux x64: x86_64-linux-gnu
