@@ -69,7 +69,7 @@ Ubuntu Xenial 16.04 and Windows Subsystem for Linux
 
 -----------------------------------------------------------
 
-### To build on fedora 26 & 27:
+### Building on fedora 26 & 27:
 
     dnf install make gcc-c++ libtool libdb4-devel libdb4-cxx-devel openssl-devel cryptopp-devel libcurl-devel miniupnpc-devel libevent-devel
     # boost: may be prefered to use a local version 1.65 to avoid frequent updates
@@ -80,6 +80,29 @@ Ubuntu Xenial 16.04 and Windows Subsystem for Linux
 
     ./autogen.sh
     ./configure CXXFLAGS="-march=core2" --disable-bench --with-gui=no --disable-zmq --disable-asm
+
+### Building on FreeBSD
+
+Clang is installed by default as `cc` compiler, this makes it easier to get
+started than on [OpenBSD](build-openbsd.md). Installing dependencies:
+
+    pkg install autoconf automake libtool pkgconf
+    pkg install boost-libs openssl libevent
+    pkg install gmake
+
+You need to use GNU make (`gmake`) instead of `make`.
+(`libressl` instead of `openssl` will also work)
+
+For the wallet (optional):
+
+    ./contrib/install_db4.sh `pwd`
+    setenv BDB_PREFIX $PWD/db4
+
+Then build using:
+
+    ./autogen.sh
+    ./configure BDB_CFLAGS="-I${BDB_PREFIX}/include" BDB_LIBS="-L${BDB_PREFIX}/lib -ldb_cxx"
+    gmake
 
 ### To build for arch64:
  
@@ -93,6 +116,8 @@ Ubuntu Xenial 16.04 and Windows Subsystem for Linux
     ./configure
 
     make HOST=aarch64-linux-gnu -j4
+
+-----------------------------------------------------------
 
 ### Build on OSX
 
